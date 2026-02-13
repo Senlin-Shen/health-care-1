@@ -14,6 +14,29 @@ export interface LabReport {
   type: 'pdf' | 'image';
 }
 
+export interface ReportItem {
+  name: string;
+  value: string;
+  unit: string;
+  refRange: string;
+  status: 'normal' | 'high' | 'low';
+}
+
+export interface LabReportDetail extends LabReport {
+  items: ReportItem[];
+}
+
+export interface TrendPoint {
+  date: string;
+  value: number;
+}
+
+export interface MetricTrend {
+  metric: string;
+  unit: string;
+  history: TrendPoint[];
+}
+
 export interface ApiResponse<T> {
   data: T;
   success: boolean;

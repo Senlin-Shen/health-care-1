@@ -4,9 +4,10 @@ import { LabReport } from '../types';
 
 interface ReportListProps {
   reports: LabReport[];
+  onViewReport: (id: string) => void;
 }
 
-const ReportList: React.FC<ReportListProps> = ({ reports }) => {
+const ReportList: React.FC<ReportListProps> = ({ reports, onViewReport }) => {
   return (
     <div className="bg-white rounded-xl border border-slate-100 shadow-sm flex flex-col h-full">
       <div className="p-6 border-b border-slate-100 flex justify-between items-center">
@@ -24,7 +25,7 @@ const ReportList: React.FC<ReportListProps> = ({ reports }) => {
           </div>
         ) : (
           <table className="w-full text-left border-collapse">
-            <thead className="bg-slate-50 sticky top-0">
+            <thead className="bg-slate-50 sticky top-0 z-10">
               <tr>
                 <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">文件信息</th>
                 <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">上传日期</th>
@@ -66,10 +67,18 @@ const ReportList: React.FC<ReportListProps> = ({ reports }) => {
                   </td>
                   <td className="px-6 py-4 text-right">
                     <div className="flex items-center justify-end space-x-2">
-                      <button className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
+                      <button 
+                        onClick={() => onViewReport(report.id)}
+                        className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                        title="查看详情"
+                      >
                         <Eye className="w-4 h-4" />
                       </button>
-                      <button className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
+                      <button 
+                        onClick={() => onViewReport(report.id)} 
+                        className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                        title="导出数据"
+                      >
                         <Download className="w-4 h-4" />
                       </button>
                     </div>
